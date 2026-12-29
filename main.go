@@ -31,7 +31,7 @@ func main(){
 		if  err != nil {
 			log.Panic(err)
 		}
-		log.Println("number of bytes: %i", numbOfBytes);
+		log.Printf("number of bytes: %d", numbOfBytes);
 		// parse request into string
 		// Convert bytes into a string: 
 		req := string(b[0:numbOfBytes]) // sub-slice
@@ -40,22 +40,21 @@ func main(){
 		resLength := len(jsonRes)
 		// Examine the received string: check whether the received string starts with a particular sequence of characters.
 		//! HTTP endpoint - method and path
+		var response string
 		if strings.HasPrefix(req, "GET /contact HTTP/1.1\r\n"){ //
-			response := "HTTP/1.1 200 OK\r\n" +
+			response = "HTTP/1.1 200 OK\r\n" +
 				"Content-Type: application/json\r\n" +
 				"Content-Length: " + strconv.Itoa(resLength) + "\r\n" +
 				"\r\n" + jsonRes
 
 			// Go app hands bytes to the operating system (kernel -> trasnmits them by using TCP)
-			connection.Write([]byte(response))
-			connection.Close()
 		} else {
-			response := "HTTP/1.1 404 Not Found\r\n" +
+			response = "HTTP/1.1 404 Not Found\r\n" +
 				"Content-Length: 0\r\n" +
 				"\r\n"
-			connection.Write([]byte(response))
-			connection.Close()
 		}
+		connection.Write([]byte(response))
+		connection.Close()
 		
 	}
 
